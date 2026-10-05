@@ -1,0 +1,32 @@
+[
+  {
+    "id": "starting-business",
+    "title": "Starting a Business",
+    "emoji": "💼",
+    "description": "Practice IELTS speaking and writing about business ideas and risk."
+  },
+  {
+    "id": "education",
+    "title": "Education",
+    "emoji": "🎓",
+    "description": "Discuss learning, schools, and study habits."
+  },
+  {
+    "id": "travel",
+    "title": "Travel",
+    "emoji": "✈️",
+    "description": "Talk about trips, experiences, and cultures."
+  },
+  {
+    "id": "work-career",
+    "title": "Work & Career",
+    "emoji": "🏢",
+    "description": "Practice workplace and job-related IELTS topics."
+  },
+  {
+    "id": "feelings-boundaries",
+    "title": "Feelings & Boundaries",
+    "emoji": "💬",
+    "description": "Practice expressing feelings, needs, opinions, and boundaries."
+  }
+]

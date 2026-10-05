@@ -1,56 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>TeeTalkEnglish - IELTS Hub</title>
 
   <link rel="stylesheet" href="../style.css">
-
-  <style>
-    .hub-container {
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-      margin-top: 20px;
-    }
-
-    .topic-card {
-      background: white;
-      border: 1px solid #ddd;
-      border-radius: 12px;
-      padding: 16px;
-      text-decoration: none;
-      color: black;
-      transition: 0.2s;
-    }
-
-    .topic-card:hover {
-      transform: translateY(-3px);
-      background: #f5f5f5;
-    }
-
-    .emoji {
-      font-size: 28px;
-    }
-
-    .title {
-      font-weight: bold;
-      margin-top: 10px;
-    }
-
-    .desc {
-      font-size: 14px;
-      color: #555;
-      margin-top: 6px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/ietls.css">
 </head>
 
 <body>
@@ -60,37 +18,83 @@
   <p>Choose a topic and start practicing speaking & writing</p>
 </header>
 
-<div class="hub-container">
+<main class="hub-container">
 
-  <div class="topic-grid">
-
-    <a class="topic-card" href="topic1-starting-business/index.html">
-      <div class="emoji">💼</div>
-      <div class="title">Starting a Business</div>
-      <div class="desc">Practice IELTS speaking & essay on business ideas and risk</div>
-    </a>
-
-    <a class="topic-card" href="topic2-education/index.html">
-      <div class="emoji">🎓</div>
-      <div class="title">Education</div>
-      <div class="desc">Discuss learning, schools, and study habits</div>
-    </a>
-
-    <a class="topic-card" href="topic3-travel/index.html">
-      <div class="emoji">✈️</div>
-      <div class="title">Travel</div>
-      <div class="desc">Talk about trips, experiences, and cultures</div>
-    </a>
-
-    <a class="topic-card" href="topic4-work/index.html">
-      <div class="emoji">🏢</div>
-      <div class="title">Work & Career</div>
-      <div class="desc">Practice workplace and job-related IELTS topics</div>
-    </a>
-
+  <div id="topic-grid" class="topic-grid">
+    <div class="loading">
+      Loading topics...
+    </div>
   </div>
 
-</div>
+</main>
+
+
+<script>
+
+  const topicGrid = document.getElementById("topic-grid");
+
+
+  async function loadTopics() {
+
+    try {
+
+      const response = await fetch("data/topics.json");
+
+      if (!response.ok) {
+        throw new Error("Could not load topics.json");
+      }
+
+      const topics = await response.json();
+
+      topicGrid.innerHTML = "";
+
+
+      topics.forEach(topic => {
+
+        const card = document.createElement("a");
+
+        card.className = "topic-card";
+
+        card.href = `topic.html?topic=${topic.id}`;
+
+
+        card.innerHTML = `
+          <div class="emoji">
+            ${topic.emoji || "📝"}
+          </div>
+
+          <div class="title">
+            ${topic.title}
+          </div>
+
+          <div class="desc">
+            ${topic.description || ""}
+          </div>
+        `;
+
+
+        topicGrid.appendChild(card);
+
+      });
+
+    } catch (error) {
+
+      console.error(error);
+
+      topicGrid.innerHTML = `
+        <div class="error">
+          <p>Sorry, the IELTS topics could not be loaded.</p>
+        </div>
+      `;
+
+    }
+
+  }
+
+
+  loadTopics();
+
+</script>
 
 </body>
 </html>

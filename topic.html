@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TeeTalkEnglish - IELTS Hub</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="css/ietls.css">
+</head>
+
+<body>
+
+<header class="header">
+  <h1>📝 IELTS Practice</h1>
+  <p>Practice English through real IELTS-style topics</p>
+</header>
+
+
+<main class="topic-container">
+
+  <a class="back-button" href="index.html">
+    ← Back to IELTS Hub
+  </a>
+
+  <!-- =========================
+       TOPIC HEADER
+  ========================= -->
+
+  <div id="topic-header" class="topic-header"></div>
+
+
+  <!-- =========================
+       CONTENT
+  ========================= -->
+
+  <div id="topic-content"></div>
+
+</main>
+
+
+<script>
+
+  /* ==========================================
+     GET TOPIC FROM URL
+     Example:
+     topic.html?topic=feelings-boundaries
+  ========================================== */
+
+  const params = new URLSearchParams(window.location.search);
+
+  const topicId = params.get("topic");
+
+
+  /* ==========================================
+     CHECK TOPIC
+  ========================================== */
+
+  if (!topicId) {
+
+    showError("No topic was selected.");
+
+  } else {
+
+    loadTopic(topicId);
+
+  }
+
+
+  /* ==========================================
+     LOAD JSON
+  ========================================== */
+
+  async function loadTopic(topicId) {
+
+    try {
+
+      const response = await fetch(`data/${topicId}.json`);
+
+      if (!response.ok) {
+        throw new Error("Topic not found.");
+      }
+
+      const data = await response.json();
+
+      renderTopic(data);
+
+    } catch (error) {
+
+      console.error(error);
+
+      showError(
+        "Sorry, this IELTS topic could not be found."
+      );
+
+    }
+
+  }
+
+
+  /* ==========================================
+     RENDER TOPIC
+  ========================================== */
+
+  function renderTopic(data) {
+
+    document.title = `${data.title} | IELTS | TeeTalkEnglish`;
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    const header = document.getElementById("topic-header");
+
+    header.innerHTML = `
+      <div class="topic-emoji">${data.emoji || "📝"}</div>
+
+      <h1>${data.title}</h1>
+
+      <p class="topic-description">
+        ${data.description || ""}
+      </p>
+    `;
+
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    const content = document.getElementById("topic-content");
+
+    content.innerHTML = "";
+
+
+    /* =========================
+       LESSON
+    ========================= */
+
+    if (data.lesson) {
+
+      content.innerHTML += renderLesson(data.lesson);
+
+    }
+
+
+    /* =========================
+       CHALLENGE
+    ========================= */
+
+    if (data.challenge) {
+
+      content.innerHTML += renderChallenge(data.challenge);
+
+    }
+
+
+    /* =========================
+       REFLECTION
+    ========================= */
+
+    if (data.reflection) {
+
+      content.innerHTML += renderReflection(data.reflection);
+
+    }
+
+
+    /* =========================
+       IELTS
+    ========================= */
+
+    if (data.ielts) {
+
+      content.innerHTML += renderIELTS(data.ielts);
+
+    }
+
+    content.addEventListener("click", event => {
+
+      const button = event.target.closest(
+        "[data-answer-toggle], [data-conversation-toggle]"
+      );
+
+      if (!button) {
+        return;
+      }
+
+      const controlId = button.dataset.answerToggle
+        || button.dataset.conversationToggle;
+      const controlledContent = document.getElementById(controlId);
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+      const isConversation = button.hasAttribute("data-conversation-toggle");
+
+      controlledContent.hidden = isExpanded;
+      button.setAttribute("aria-expanded", String(!isExpanded));
+      button.textContent = isExpanded
+        ? `Show Sample ${isConversation ? "Conversation" : "Answer"}`
+        : `Hide Sample ${isConversation ? "Conversation" : "Answer"}`;
+
+    });
+
+  }
+
+
+  /* ==========================================
+     LESSON
+  ========================================== */
+
+  function renderLesson(lesson) {
+
+    let html = `
+
+      <section class="section">
+
+        <h2>${lesson.title}</h2>
+
+        <p>
+          ${lesson.introduction || ""}
+        </p>
+
+    `;
+
+
+    /* Practice Scenarios */
+
+    if (lesson.practiceScenarios) {
+
+      html += `
+
+        <h3>${lesson.practiceScenarios.title}</h3>
+
+        <ul>
+      `;
+
+      lesson.practiceScenarios.instructions.forEach(
+        instruction => {
+
+          html += `<li>${instruction}</li>`;
+
+        }
+      );
+
+      html += `</ul>`;
+
+    }
+
+
+    /* Key Phrases */
+
+    if (lesson.keyPhrases) {
+
+      html += `
+
+        <h3>${lesson.keyPhrases.title}</h3>
+
+        <div class="phrase-list">
+      `;
+
+      lesson.keyPhrases.phrases.forEach(
+        phrase => {
+
+          html += `
+            <div class="phrase">
+              "${phrase}"
+            </div>
+          `;
+
+        }
+      );
+
+      html += `</div>`;
+
+    }
+
+
+    html += `</section>`;
+
+    return html;
+
+  }
+
+
+  /* ==========================================
+     CHALLENGE
+  ========================================== */
+
+  function renderChallenge(challenge) {
+
+    let html = `
+
+      <section class="section">
+
+        <h2>${challenge.title}</h2>
+
+        <p>
+          ${challenge.description || ""}
+        </p>
+
+    `;
+
+
+    /* Instructions */
+
+    if (challenge.instructions) {
+
+      html += `<ol>`;
+
+      challenge.instructions.forEach(
+        instruction => {
+
+          html += `<li>${instruction}</li>`;
+
+        }
+      );
+
+      html += `</ol>`;
+
+    }
+
+
+    /* Scenarios */
+
+    if (challenge.scenarios) {
+
+      html += `<h3>Choose a Situation</h3>`;
+
+      challenge.scenarios.forEach(
+        scenario => {
+
+          html += `
+
+            <div class="scenario">
+
+              <h3>
+                ${scenario.title}
+              </h3>
+
+              <p>
+                ${scenario.situation}
+              </p>
+
+              <div class="scenario-task">
+                Your task: ${scenario.task}
+              </div>
+
+              ${scenario.sampleConversation
+                ? renderSampleConversation(scenario.sampleConversation, `conversation-${scenario.id}`)
+                : ""}
+
+            </div>
+
+          `;
+
+        }
+      );
+
+    }
+
+
+    /* Response Structure */
+
+    if (challenge.responseStructure) {
+
+      html += `
+
+        <h3>
+          ${challenge.responseStructure.title}
+        </h3>
+      `;
+
+      challenge.responseStructure.steps.forEach(
+        step => {
+
+          html += `
+
+            <div class="step">
+
+              <div class="step-label">
+                ${step.label}
+              </div>
+
+              <div class="example">
+                ${step.example}
+              </div>
+
+            </div>
+
+          `;
+
+        }
+      );
+
+    }
+
+
+    /* Useful Phrases */
+
+    if (challenge.usefulPhrases) {
+
+      html += `
+
+        <h3>
+          ${challenge.usefulPhrases.title}
+        </h3>
+
+        <div class="phrase-list">
+      `;
+
+      challenge.usefulPhrases.phrases.forEach(
+        phrase => {
+
+          html += `
+            <div class="phrase">
+              "${phrase}"
+            </div>
+          `;
+
+        }
+      );
+
+      html += `</div>`;
+
+    }
+
+
+    /* Speaking Challenge */
+
+    if (challenge.speakingChallenge) {
+
+      const speaking =
+        challenge.speakingChallenge;
+
+      html += `
+
+        <h3>${speaking.title}</h3>
+
+        <p>
+          <strong>Preparation:</strong>
+          ${speaking.preparationTime}
+        </p>
+
+        <p>
+          <strong>Speaking:</strong>
+          ${speaking.speakingTime}
+        </p>
+
+        <ol>
+      `;
+
+      speaking.instructions.forEach(
+        instruction => {
+
+          html += `<li>${instruction}</li>`;
+
+        }
+      );
+
+      html += `</ol>`;
+
+
+      if (speaking.levels) {
+
+        html += `<h4>Challenge Levels</h4>`;
+
+        speaking.levels.forEach(
+          level => {
+
+            html += `
+
+              <div class="level">
+
+                <div class="level-title">
+                  Level ${level.level} —
+                  ${level.title}
+                </div>
+
+                <div>
+                  ${level.instruction}
+                </div>
+
+              </div>
+
+            `;
+
+          }
+        );
+
+      }
+
+    }
+
+
+    html += `</section>`;
+
+    return html;
+
+  }
+
+
+  /* ==========================================
+     REFLECTION
+  ========================================== */
+
+  function renderReflection(reflection) {
+
+    let html = `
+
+      <section class="section">
+
+        <h2>${reflection.title}</h2>
+
+        <ol class="question-list">
+    `;
+
+    reflection.questions.forEach(
+      question => {
+
+        html += `<li>${question}</li>`;
+
+      }
+    );
+
+    html += `
+
+        </ol>
+
+      </section>
+
+    `;
+
+    return html;
+
+  }
+
+
+  /* ==========================================
+     IELTS
+  ========================================== */
+
+  function renderIELTS(ielts) {
+
+    let html = `
+
+      <section class="section">
+
+        <h2>${ielts.title}</h2>
+
+        <p class="sample-answer-note">
+          Use the sample answers as models, not scripts to memorise.
+        </p>
+
+    `;
+
+
+    /* =========================
+       PART 1
+    ========================= */
+
+    if (ielts.part1) {
+
+      html += `
+
+        <div class="ielts-part">
+
+          <h3>
+            ${ielts.part1.title}
+          </h3>
+
+          <p>
+            ${ielts.part1.instructions || ""}
+          </p>
+
+          <ol class="question-list">
+      `;
+
+      ielts.part1.questions.forEach(
+        (item, index) => {
+
+          const question = typeof item === "string" ? item : item.question;
+          const sampleAnswer = typeof item === "string" ? "" : item.sampleAnswer;
+
+          html += `<li>
+            <p>${question}</p>
+            ${sampleAnswer ? renderSampleAnswer(sampleAnswer, `part1-answer-${index}`) : ""}
+          </li>`;
+
+        }
+      );
+
+      html += `
+
+          </ol>
+
+        </div>
+
+      `;
+
+    }
+
+
+    /* =========================
+       PART 2
+    ========================= */
+
+    if (ielts.part2) {
+
+      html += `
+
+        <div class="ielts-part">
+
+          <h3>
+            ${ielts.part2.title}
+          </h3>
+
+          <p>
+            <strong>
+              Preparation:
+            </strong>
+            ${ielts.part2.preparationTime}
+          </p>
+
+          <p>
+            <strong>
+              Speaking:
+            </strong>
+            ${ielts.part2.speakingTime}
+          </p>
+
+          <div class="cue-card">
+
+            <div class="cue-card-title">
+              Cue Card
+            </div>
+
+            <p>
+              ${ielts.part2.cueCard}
+            </p>
+
+            <p>
+              You should say:
+            </p>
+
+            <ul>
+      `;
+
+      ielts.part2.points.forEach(
+        point => {
+
+          html += `<li>${point}</li>`;
+
+        }
+      );
+
+      html += `
+
+            </ul>
+
+          </div>
+
+          ${ielts.part2.sampleAnswer
+            ? renderSampleAnswer(ielts.part2.sampleAnswer, "part2-answer")
+            : ""}
+
+        </div>
+
+      `;
+
+    }
+
+
+    /* =========================
+       PART 3
+    ========================= */
+
+    if (ielts.part3) {
+
+      html += `
+
+        <div class="ielts-part">
+
+          <h3>
+            ${ielts.part3.title}
+          </h3>
+
+          <p>
+            ${ielts.part3.instructions || ""}
+          </p>
+
+          <ol class="question-list">
+      `;
+
+      ielts.part3.questions.forEach(
+        (item, index) => {
+
+          const question = typeof item === "string" ? item : item.question;
+          const sampleAnswer = typeof item === "string" ? "" : item.sampleAnswer;
+
+          html += `<li>
+            <p>${question}</p>
+            ${sampleAnswer ? renderSampleAnswer(sampleAnswer, `part3-answer-${index}`) : ""}
+          </li>`;
+
+        }
+      );
+
+      html += `
+
+          </ol>
+
+        </div>
+
+      `;
+
+    }
+
+
+    html += `
+
+      </section>
+
+    `;
+
+    return html;
+
+  }
+
+
+  function renderSampleAnswer(answer, id) {
+
+    return `
+      <button class="sample-answer-toggle" type="button"
+              data-answer-toggle="${id}" aria-expanded="false"
+              aria-controls="${id}">
+        Show Sample Answer
+      </button>
+      <div class="sample-answer" id="${id}" hidden>
+        <p>${answer}</p>
+      </div>
+    `;
+
+  }
+
+
+  function renderSampleConversation(conversation, id) {
+
+    const lines = conversation.map(line => `
+      <p>
+        <strong>${line.speaker}:</strong>
+        ${line.text}
+      </p>
+    `).join("");
+
+    return `
+      <button class="sample-conversation-toggle" type="button"
+              data-conversation-toggle="${id}" aria-expanded="false"
+              aria-controls="${id}">
+        Show Sample Conversation
+      </button>
+      <div class="sample-conversation" id="${id}" hidden>
+        ${lines}
+      </div>
+    `;
+
+  }
+
+
+  /* ==========================================
+     ERROR
+  ========================================== */
+
+  function showError(message) {
+
+    document.getElementById("topic-content").innerHTML = `
+
+      <div class="section error-message">
+
+        <h2>Oops!</h2>
+
+        <p>${message}</p>
+
+        <a href="index.html">
+          ← Return to IELTS Hub
+        </a>
+
+      </div>
+
+    `;
+
+  }
+
+</script>
+
+</body>
+</html>

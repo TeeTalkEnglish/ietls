@@ -1,0 +1,266 @@
+{
+  "id": "feelings-boundaries",
+  "title": "Feelings & Boundaries",
+  "emoji": "💬",
+  "description": "Practice expressing feelings, needs, opinions, and boundaries with confidence.",
+
+  "lesson": {
+    "title": "Building Confidence in Expressing Yourself",
+
+    "introduction": "Learning to express your feelings and set boundaries can help you communicate more clearly and confidently.",
+
+    "practiceScenarios": {
+      "title": "Practice Scenarios",
+      "instructions": [
+        "Write down how you would express your feelings and boundaries in challenging situations.",
+        "Role-play the conversations with a trusted friend or language partner."
+      ]
+    },
+
+    "keyPhrases": {
+      "title": "Key Phrases for Confidence",
+      "phrases": [
+        "I have the right to express my needs and feelings.",
+        "It's okay to prioritize my well-being.",
+        "I'm being respectful while advocating for myself."
+      ]
+    }
+  },
+
+  "challenge": {
+    "title": "Express Yourself with Confidence",
+    "description": "Practice explaining how you feel, what you need, and what you would like the other person to do.",
+
+    "instructions": [
+      "Choose one situation.",
+      "Think about what you would say.",
+      "Use the sentence structure to build your response.",
+      "Say your response aloud."
+    ],
+
+    "scenarios": [
+      {
+        "id": "late-friend",
+        "title": "The Late Friend",
+        "situation": "Your friend often arrives late when you make plans together. You have waited for them several times, and it is starting to frustrate you.",
+        "task": "Explain how you feel and ask your friend to respect your time.",
+        "sampleConversation": [
+          { "speaker": "Friend", "text": "Sorry I'm late again. The bus was really slow." },
+          { "speaker": "Student", "text": "I understand, but I'm getting frustrated because I've been waiting for quite a while." },
+          { "speaker": "Friend", "text": "I didn't realise it was becoming such a problem." },
+          { "speaker": "Student", "text": "I know you're busy, but I need you to respect my time. Could you let me know earlier if you're going to be late?" },
+          { "speaker": "Friend", "text": "Yeah, that's fair. I'll message you next time." },
+          { "speaker": "Student", "text": "Thanks, I appreciate it." }
+        ]
+      },
+      {
+        "id": "too-much-work",
+        "title": "Too Much Work",
+        "situation": "Your teacher or manager gives you several tasks, but you already have too much work to finish today.",
+        "task": "Explain that you need more time.",
+        "sampleConversation": [
+          { "speaker": "Manager", "text": "Could you finish these two reports by the end of today?" },
+          { "speaker": "Student", "text": "I'm a bit concerned because I'm already finishing the client update and preparing for tomorrow's meeting." },
+          { "speaker": "Manager", "text": "I see. Which one do you think you can get done first?" },
+          { "speaker": "Student", "text": "I can complete the client report today, but I need more time for the other one. Could we move its deadline to tomorrow?" },
+          { "speaker": "Manager", "text": "That works. Let's make the client report the priority." },
+          { "speaker": "Student", "text": "Thanks, that helps me plan the work properly." }
+        ]
+      },
+      {
+        "id": "unwanted-favor",
+        "title": "An Unwanted Favor",
+        "situation": "Someone asks you to do them a favor, but you are busy and do not have enough time.",
+        "task": "Politely explain that you cannot do it.",
+        "sampleConversation": [
+          { "speaker": "Friend", "text": "Could you help me move some boxes on Saturday?" },
+          { "speaker": "Student", "text": "I'd like to help, but I'm already busy that day and won't have enough time." },
+          { "speaker": "Friend", "text": "No problem. I thought I'd ask." },
+          { "speaker": "Student", "text": "Thanks for understanding. I can't do Saturday, but I hope you find someone to help." },
+          { "speaker": "Friend", "text": "Thanks, I'll ask my brother." }
+        ]
+      },
+      {
+        "id": "interrupted",
+        "title": "Someone Interrupts You",
+        "situation": "You are explaining something important, but another person keeps interrupting you.",
+        "task": "Ask them respectfully to let you finish.",
+        "sampleConversation": [
+          { "speaker": "Colleague", "text": "I think we should just change the schedule—" },
+          { "speaker": "Student", "text": "Can I finish my point first? I'm feeling a little frustrated because I've been interrupted a couple of times." },
+          { "speaker": "Colleague", "text": "Oh, sorry. Go ahead." },
+          { "speaker": "Student", "text": "Thanks. I was explaining why the current schedule might cause a problem. I need a moment to finish, and then I'd like to hear your idea." },
+          { "speaker": "Colleague", "text": "Sure, tell me the rest." }
+        ]
+      }
+    ],
+
+    "responseStructure": {
+      "title": "Build Your Response",
+      "steps": [
+        {
+          "label": "Say how you feel",
+          "example": "I feel frustrated because..."
+        },
+        {
+          "label": "Explain the situation",
+          "example": "When..., I feel..."
+        },
+        {
+          "label": "Say what you need",
+          "example": "I need..."
+        },
+        {
+          "label": "Make your request",
+          "example": "I would appreciate it if..."
+        }
+      ]
+    },
+
+    "usefulPhrases": {
+      "title": "Useful Phrases",
+      "phrases": [
+        "I understand, but...",
+        "I'm not comfortable with...",
+        "I'd prefer to...",
+        "I need some time to...",
+        "I'm not able to do that right now.",
+        "I'd appreciate it if you could...",
+        "I understand your point, but I feel...",
+        "I think we need to find a different solution."
+      ]
+    },
+
+    "speakingChallenge": {
+      "title": "Speaking Challenge",
+      "preparationTime": "30 seconds",
+      "speakingTime": "45–60 seconds",
+      "instructions": [
+        "Choose one situation.",
+        "Think about your response for 30 seconds.",
+        "Speak for 45–60 seconds.",
+        "Try to explain how you feel, give a reason, clearly say what you need, and remain respectful."
+      ],
+
+      "levels": [
+        {
+          "level": 1,
+          "title": "Supported",
+          "instruction": "Use the sentence starters while speaking."
+        },
+        {
+          "level": 2,
+          "title": "Independent",
+          "instruction": "Speak without looking at the sentence starters."
+        },
+        {
+          "level": 3,
+          "title": "Challenge",
+          "instruction": "Imagine the other person disagrees with you. Respond naturally using a phrase such as 'I understand, but...' or 'I see your point. However,...'"
+        }
+      ]
+    }
+  },
+
+  "reflection": {
+    "title": "Reflection",
+    "questions": [
+      "Was it easy or difficult to express yourself?",
+      "Which phrase was most useful?",
+      "Did you clearly explain what you needed?",
+      "Did you sound respectful and confident?",
+      "What would you change if you had another chance?"
+    ]
+  },
+
+  "ielts": {
+    "title": "IELTS Speaking",
+
+    "part1": {
+      "title": "Part 1 — Personal Questions",
+      "instructions": "Answer each question naturally. Try to give more than one sentence.",
+      "questions": [
+        {
+          "question": "Do you usually tell people how you feel?",
+          "sampleAnswer": "Usually, yes, especially with people I'm close to. I don't share every little thing, but if something is bothering me, I find it helps to talk about it rather than pretend everything is fine."
+        },
+        {
+          "question": "Is it easy for you to say no to other people?",
+          "sampleAnswer": "It depends on who is asking. I used to agree to things even when I was busy, but I'm getting better at saying no politely and explaining that I already have other plans."
+        },
+        {
+          "question": "What usually makes you feel stressed?",
+          "sampleAnswer": "Having several deadlines at the same time is probably the biggest thing. I can feel overwhelmed when I don't know where to start, so I usually write a short list and deal with one task at a time."
+        },
+        {
+          "question": "Do you prefer talking about your problems with someone or dealing with them alone?",
+          "sampleAnswer": "I normally try to think things through by myself first. If I'm still worried, I talk to a close friend because they can help me see the situation from another point of view."
+        },
+        {
+          "question": "Have you ever had to tell someone that you were unhappy with their behavior?",
+          "sampleAnswer": "Yes, I once told a friend that I felt hurt when they cancelled our plans at the last minute several times. I tried to explain how it affected me without blaming them, and we managed to sort it out."
+        },
+        {
+          "question": "Do you think people should be more honest about their feelings?",
+          "sampleAnswer": "I think people should be honest, but also considerate about how they express themselves. Saying what you feel can prevent misunderstandings, and it doesn't have to mean being rude or saying everything without thinking."
+        }
+      ]
+    },
+
+    "part2": {
+      "title": "Part 2 — Individual Long Turn",
+      "preparationTime": "1 minute",
+      "speakingTime": "1–2 minutes",
+
+      "cueCard": "Describe a time when you had to express your feelings or set a boundary.",
+
+      "points": [
+        "who you were talking to",
+        "what happened",
+        "what you said",
+        "how you felt after expressing yourself"
+      ],
+
+      "sampleAnswer": "I'd like to talk about a time I had to set a boundary with a friend from university. We were working on a group project together, and my friend often messaged me late at night asking me to check their part of the work. At first, I helped because I wanted us to do well, but after a while it started affecting my sleep and I was struggling to finish my own tasks.\n\nOne evening, I replied that I was happy to look at their work the next day, but I couldn't keep doing it late at night. I also suggested that we agree on a time to review everything together, so it felt like a fair arrangement rather than me simply refusing to help.\n\nI was a little nervous before sending the message because I didn't want my friend to think I didn't care about the project. But they understood and apologized for messaging so late. After that, we planned our work better, and I felt relieved. It taught me that being clear about what I need can actually make a friendship and a project work more smoothly."
+    },
+
+    "part3": {
+      "title": "Part 3 — Discussion",
+      "instructions": "Give reasons, examples, explanations, and opinions. Try to develop each answer.",
+      "questions": [
+        {
+          "question": "Why do some people find it difficult to set boundaries?",
+          "sampleAnswer": "Some people worry that setting a boundary will disappoint others or cause an argument. They may also have grown up believing that they should always be helpful, even when they're exhausted. For example, someone might keep accepting extra work because they fear their manager will see them as uncooperative."
+        },
+        {
+          "question": "Do you think people today are more comfortable expressing their feelings than in the past?",
+          "sampleAnswer": "In many places, I think people are more open about emotions now, partly because mental health is discussed more often. However, it still depends on the person and the culture they live in. A young person might comfortably talk about anxiety with friends, while an older relative may prefer to keep those feelings private."
+        },
+        {
+          "question": "Is it possible to be too honest about your feelings?",
+          "sampleAnswer": "Yes, if honesty is used as an excuse to say something hurtful without considering the other person. I think it's better to be truthful while choosing a respectful time and tone. For instance, you can say that you disagree with someone's decision without insulting them."
+        },
+        {
+          "question": "What is the difference between being assertive and being aggressive?",
+          "sampleAnswer": "An assertive person explains what they need clearly while still listening to the other person. An aggressive person may try to get their way by shouting, blaming, or ignoring someone else's needs. For example, asking a colleague to let you finish speaking is assertive, whereas attacking them personally would be aggressive."
+        },
+        {
+          "question": "Should people always respect another person's boundaries? Why or why not?",
+          "sampleAnswer": "Generally, yes, because boundaries show what makes someone feel safe and comfortable. Respecting them also helps build trust, whether the relationship is personal or professional. There can be practical exceptions, such as an emergency, but those should be unusual and handled with care."
+        },
+        {
+          "question": "How can schools teach children to communicate their feelings more effectively?",
+          "sampleAnswer": "Schools could give children simple language for naming their emotions and asking for what they need. Role-playing everyday situations might help them practise in a low-pressure way. For example, they could learn how to tell a classmate that a joke made them uncomfortable, while also learning to listen when someone says the same to them."
+        },
+        {
+          "question": "Do you think social media has changed the way people express their emotions?",
+          "sampleAnswer": "Definitely. People can share reactions instantly and find others who have had similar experiences, which can make them feel less alone. At the same time, a short post can be misunderstood because people can't hear the speaker's tone. I think social media has made sharing easier, but not always clearer."
+        },
+        {
+          "question": "In the workplace, should employees be able to tell their managers when they feel overwhelmed?",
+          "sampleAnswer": "Yes, they should be able to raise it, because a manager can't make a workload more manageable if they don't know there's a problem. It can also help prevent mistakes and burnout. For example, an employee might explain which deadlines are difficult to meet and ask their manager to agree on priorities."
+        }
+      ]
+    }
+  }
+}
